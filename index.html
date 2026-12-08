@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>WINTER WEB ARCHIVE</title>
+<meta name="claude:search" content="에스파 윈터의 비공식 팬 웹 아카이브입니다. 연한 하늘색 배경의 둥근 카드(벤토) 레이아웃에 프로필, 음악 플레이어, SNS 링크 카드가 있고 갤러리와 W, I, N, T, E, R 여섯 개의 독립된 섹션으로 구성되어 있습니다. 사진, 음악, 기록, 링크를 직접 추가할 수 있습니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg1:#eaf3fc;--bg2:#d3e5f7;--card:#fff;--text:#16283a;--muted:#7189a3;--accent:#3d6fe0;--line:#e1ecf7;--chip:#eef5fc;--shadow:0 10px 30px rgba(70,120,180,.13)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#0b1522;--bg2:#10213a;--card:#14243a;--text:#e6f1fb;--muted:#8fa9c2;--accent:#6ea2ff;--line:#243a54;--chip:#1a2f47;--shadow:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg1:#0b1522;--bg2:#10213a;--card:#14243a;--text:#e6f1fb;--muted:#8fa9c2;--accent:#6ea2ff;--line:#243a54;--chip:#1a2f47;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 14px 48px}
+.top{text-align:center;font:italic 700 15px Georgia,serif;letter-spacing:.3em;margin:6px 0 12px}
+.nav{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-bottom:16px}
+.nav a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:.2em;padding:5px 10px;border-radius:999px;background:var(--card);box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);padding:20px;position:relative;overflow:hidden;min-width:0}
+.s8{grid-column:span 8}.s4{grid-column:span 4}.s6{grid-column:span 6}
+@media (max-width:760px){.s8,.s4,.s6{grid-column:span 12}}
+.profile{display:flex;align-items:center;gap:20px;min-height:190px}
+.pic{width:130px;height:160px;border-radius:24px;flex:none;cursor:pointer;position:relative;overflow:hidden;background:linear-gradient(150deg,#4f86d8,#9cc8f0 60%,#e8f3fd);display:grid;place-items:center;color:#fff;font:italic 700 56px Georgia,serif}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic small{position:absolute;bottom:8px;font:11px system-ui;opacity:.9}
+.name{font-size:28px;font-weight:700;margin:0}
+h3{margin:0 0 12px;font-size:18px}
+.big{position:absolute;right:16px;top:-8px;font:italic 700 90px/1 Georgia,serif;color:var(--chip);pointer-events:none;user-select:none}
+.player{text-align:center}
+.cover{width:100%;max-width:200px;aspect-ratio:1;margin:0 auto 12px;border-radius:22px;background:linear-gradient(150deg,#31509b,#8fb4e6);display:grid;place-items:center;color:#fff;font-size:44px}
+.song{font-weight:700;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--muted);font-size:12px;margin:2px 0 10px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.times{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:14px;margin:8px 0}
+.ctrl button{border:0;cursor:pointer;border-radius:50%;background:var(--chip);color:var(--text);width:38px;height:38px;font-size:15px}
+.ctrl button.play{width:56px;height:56px;background:var(--accent);color:#fff;font-size:20px}
+.btn{display:inline-block;font:inherit;font-size:13px;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:9px 14px;cursor:pointer;font-weight:600}
+.btn.ghost{background:var(--chip);color:var(--accent)}
+.links{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.links li{display:flex;align-items:center;gap:6px}
+.links a{flex:1;background:var(--chip);border-radius:999px;padding:9px 16px;color:var(--text);text-decoration:none;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links a.off{color:var(--muted)}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:12px;padding:4px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-bottom:12px}
+.tile{aspect-ratio:3/4;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(160deg,var(--chip),#bcd7f2);display:grid;place-items:center;color:var(--muted);font-size:12px}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .x{position:absolute;top:6px;right:6px;background:rgba(0,0,0,.5);color:#fff;border-radius:999px;padding:2px 8px}
+.list{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px;max-height:260px;overflow-y:auto}
+.item{background:var(--chip);border-radius:16px;padding:10px 14px}
+.meta{font-size:11px;color:var(--muted);display:flex;align-items:center}
+.meta .x{margin-left:auto}
+.t{font-weight:600;font-size:14px}
+.n{font-size:13px;color:var(--muted);margin:0}
+.empty{color:var(--muted);font-size:13px;margin-bottom:10px}
+form.add{display:grid;gap:6px}
+.row{display:flex;gap:6px}
+input[type=text],input[type=date],input[type=url],textarea,select{width:100%;min-width:0;font:inherit;font-size:13px;color:var(--text);background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">WINTER WEB ARCHIVE</div>
+<nav class="nav" id="nav"></nav>
+
+<div class="grid">
+<section class="card profile s8">
+<label class="pic" id="pic" title="사진 바꾸기">W<small>tap to change</small><input id="pf" type="file" accept="image/*" hidden></label>
+<h1 class="name">윈터 · WINTER ❄️</h1>
+</section>
+
+<section class="card player s4" aria-label="음악 플레이어">
+<div class="cover" id="cover">♪</div>
+<p class="song" id="song">음악을 추가해 주세요</p>
+<p class="sub" id="psub">내 기기의 음악 파일을 불러와요</p>
+<input type="range" id="seek" min="0" max="100" value="0" aria-label="재생 위치">
+<div class="times"><span id="tc">0:00</span><span id="td">0:00</span></div>
+<div class="ctrl"><button id="prev" aria-label="이전">‹</button><button id="pp" class="play" aria-label="재생">▶</button><button id="next" aria-label="다음">›</button></div>
+<label class="btn ghost">음악 추가<input id="af" type="file" accept="audio/*" multiple hidden></label>
+</section>
+
+<section class="card s8" id="gallery"><div class="big">G</div><h3>Gallery</h3>
+<div class="photos" id="photos"></div>
+<label class="btn">사진 추가<input id="gf" type="file" accept="image/*" multiple hidden></label>
+</section>
+
+<section class="card s4" id="links"><h3>Links</h3>
+<ul class="links" id="linkList"></ul>
+<form class="add" id="lf" onsubmit="return false">
+<input type="text" id="ln" maxlength="30" placeholder="이름 (예: Instagram)">
+<input type="url" id="lu" placeholder="https://...">
+<button class="btn" id="la">링크 추가</button>
+</form>
+</section>
+</div>
+
+<div class="grid" id="secs" style="margin-top:14px"></div>
+<footer>비공식 팬 사이트 · aespa 및 SM Entertainment와 무관합니다</footer>
+</div>
+
+<script>
+var SECS=[
+{k:"w",t:"Works",h:"음반과 작품"},{k:"i",t:"Interview",h:"인터뷰와 코멘트"},{k:"n",t:"News",h:"소식과 공지"},
+{k:"t",t:"Timeline",h:"타임라인"},{k:"e",t:"Events",h:"무대와 행사"},{k:"r",t:"Records",h:"나의 기록"}];
+var SEED={
+w:[{id:"s1",date:"2020-11-17",title:"Black Mamba",note:"aespa 데뷔 싱글"},{id:"s2",date:"2021-05-17",title:"Next Level",note:"싱글"},{id:"s3",date:"2023-07-03",title:"Spicy",note:"미니 3집 My World 타이틀곡"},{id:"s4",date:"2024-05-13",title:"Supernova",note:"정규 1집 Armageddon 타이틀곡"}],
+t:[{id:"s5",date:"2001-01-01",title:"윈터 탄생",note:"1월 1일"},{id:"s6",date:"2020-11-17",title:"aespa 데뷔",note:"Black Mamba"}]};
+var store={},links=[{id:"d1",n:"Instagram",u:""},{id:"d2",n:"YouTube",u:""},{id:"d3",n:"X",u:""}],photos=[],tracks=[],cur=0;
+try{var s=localStorage.getItem("winter-v3");if(s){var o=JSON.parse(s)||{};store=o.store||{};if(o.links)links=o.links}}catch(e){}
+function save(){try{localStorage.setItem("winter-v3",JSON.stringify({store:store,links:links}))}catch(e){}}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(i){return document.getElementById(i)}
+
+/* nav */
+var nh='<a href="#gallery">gallery</a><a href="#links">links</a>';
+SECS.forEach(function(s){nh+='<a href="#sec-'+s.k+'">'+s.k+'</a>'});
+$("nav").innerHTML=nh;
+
+/* profile pic */
+$("pf").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var p=$("pic"),im=p.querySelector("img");if(!im){im=document.createElement("img");im.alt="프로필";p.insertBefore(im,p.firstChild)}im.src=r.result};r.readAsDataURL(f)};
+
+/* gallery */
+function drawPhotos(){var h="";photos.forEach(function(p,i){h+='<div class="tile"><img src="'+p+'" alt="사진 '+(i+1)+'"><button class="x" data-i="'+i+'">삭제</button></div>'});
+if(!photos.length)for(var i=0;i<4;i++)h+='<div class="tile">photo</div>';
+$("photos").innerHTML=h;
+$("photos").querySelectorAll(".x").forEach(function(b){b.onclick=function(){photos.splice(+b.dataset.i,1);drawPhotos()}})}
+$("gf").onchange=function(e){Array.prototype.forEach.call(e.target.files,function(f){var r=new FileReader();r.onload=function(){photos.push(r.result);drawPhotos()};r.readAsDataURL(f)})};
+drawPhotos();
+
+/* links */
+function safe(u){return /^https?:\/\//i.test(u)}
+function drawLinks(){var h="";links.forEach(function(l){
+h+='<li>'+(l.u&&safe(l.u)?'<a href="'+esc(l.u)+'" target="_blank" rel="noopener noreferrer">['+esc(l.n)+'] ↗</a>':'<a class="off">['+esc(l.n)+'] 링크 미설정</a>')+'<button class="x" data-id="'+l.id+'" aria-label="삭제">✕</button></li>'});
+$("linkList").innerHTML=h;
+$("linkList").querySelectorAll(".x").forEach(function(b){b.onclick=function(){links=links.filter(function(l){return l.id!==b.dataset.id});save();drawLinks()}})}
+$("la").onclick=function(){var n=$("ln").value.trim(),u=$("lu").value.trim();if(!n||!safe(u))return;
+var ex=links.filter(function(l){return l.n.toLowerCase()===n.toLowerCase()&&!l.u})[0];
+if(ex)ex.u=u;else links.push({id:"m"+Date.now(),n:n,u:u});
+$("ln").value="";$("lu").value="";save();drawLinks()};
+drawLinks();
+
+/* sections W I N T E R */
+var sh="";SECS.forEach(function(s){
+sh+='<section class="card s6" id="sec-'+s.k+'"><div class="big">'+s.k.toUpperCase()+'</div><h3>'+s.k.toUpperCase()+' · '+s.t+'</h3><ul class="list" id="l-'+s.k+'"></ul>'+
+'<form class="add" onsubmit="return false"><div class="row"><input type="date" id="d-'+s.k+'" aria-label="날짜"><input type="text" id="t-'+s.k+'" maxlength="60" placeholder="제목"></div><input type="text" id="n-'+s.k+'" maxlength="200" placeholder="메모 (선택)"><button class="btn" data-k="'+s.k+'">추가</button></form></section>'});
+$("secs").innerHTML=sh;
+function drawSec(k){var items=(SEED[k]||[]).concat(store[k]||[]).sort(function(a,b){return a.date<b.date?1:-1}),h="";
+items.forEach(function(x){var m=x.id.charAt(0)==="m";
+h+='<li class="item"><div class="meta"><span>'+esc(x.date)+'</span>'+(m?'<button class="x" data-id="'+x.id+'">삭제</button>':'')+'</div><div class="t">'+esc(x.title)+'</div>'+(x.note?'<p class="n">'+esc(x.note)+'</p>':'')+'</li>'});
+var ul=$("l-"+k);ul.innerHTML=h||'<li class="empty">아직 기록이 없어요.</li>';
+ul.querySelectorAll(".x").forEach(function(b){b.onclick=function(){store[k]=store[k].filter(function(m){return m.id!==b.dataset.id});save();drawSec(k)}})}
+SECS.forEach(function(s){drawSec(s.k)});
+document.querySelectorAll("#secs .btn").forEach(function(b){b.onclick=function(){var k=b.dataset.k,t=$("t-"+k).value.trim();if(!t)return;
+(store[k]=store[k]||[]).push({id:"m"+Date.now(),date:$("d-"+k).value||new Date().toISOString().slice(0,10),title:t,note:$("n-"+k).value.trim()});
+$("t-"+k).value="";$("n-"+k).value="";save();drawSec(k)}});
+
+/* player */
+var au=new Audio();
+function fmt(t){if(!isFinite(t))return"0:00";var m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s}
+function show(){var t=tracks[cur];$("song").textContent=t?t.name:"음악을 추가해 주세요";$("psub").textContent=t?(cur+1)+" / "+tracks.length:"내 기기의 음악 파일을 불러와요";$("pp").textContent=au.paused?"▶":"❚❚"}
+function load(i,play){if(!tracks.length)return;cur=(i+tracks.length)%tracks.length;au.src=tracks[cur].url;show();if(play)au.play().catch(function(){});}
+$("af").onchange=function(e){var first=!tracks.length;Array.prototype.forEach.call(e.target.files,function(f){tracks.push({name:f.name.replace(/\.[^.]+$/,""),url:URL.createObjectURL(f)})});if(first)load(0,false);else show()};
+$("pp").onclick=function(){if(!tracks.length)return;if(au.paused)au.play().catch(function(){});else au.pause()};
+$("prev").onclick=function(){load(cur-1,!au.paused)};
+$("next").onclick=function(){load(cur+1,!au.paused)};
+au.onplay=au.onpause=show;
+au.onended=function(){load(cur+1,true)};
+au.onloadedmetadata=function(){$("td").textContent=fmt(au.duration)};
+au.ontimeupdate=function(){$("tc").textContent=fmt(au.currentTime);if(au.duration)$("seek").value=au.currentTime/au.duration*100};
+$("seek").oninput=function(){if(au.duration)au.currentTime=$("seek").value/100*au.duration};
+</script>
+</body>
+</html>
